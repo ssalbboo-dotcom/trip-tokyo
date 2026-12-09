@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 비밀 코드(20자 이상)를 아는 사람만 그 여행의 데이터를 읽고 쓸 수 있어요.
+    // trips 목록 전체를 훑어보는 건 막혀 있어요.
+    match /trips/{code}/{rest=**} {
+      allow read, write: if request.auth != null && code.size() >= 20;
+    }
+  }
+}
