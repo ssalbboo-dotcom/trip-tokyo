@@ -359,7 +359,7 @@ a.lnk{font-size:14px;white-space:nowrap}
 <li>인기 야키니쿠·스시집, 스카이트리·시부야 스카이는 미리 예약하기.</li>
 <li>한국인 90일 무비자. Visit Japan Web 등록하면 입국이 빨라요.</li>
 <li>리치몬드호텔 체크인·체크아웃 시간은 예약 확인서로 확인하기.</li>
-<li>항공편 시간과 일부 식당은 아직 미정이에요.</li>
+<li>항공편: 1/26 마쓰야마 14:10 → 하네다 15:35, 1/29 하네다 19:40 → 한국. 일부 식당은 아직 미정이에요.</li>
 </ul></div></details>
 </div>
 </section>
@@ -430,14 +430,14 @@ a.lnk{font-size:14px;white-space:nowrap}
 <script src="firebase-config.js"></script>
 <script>
 {
-const DAYS=[{k:"d1",d:"1/26",w:"화",n:"도착 · 아사쿠사"},{k:"d2",d:"1/27",w:"수",n:"스카이트리 · 우에노 · 신주쿠"},{k:"d3",d:"1/28",w:"목",n:"하라주쿠 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 긴자 · 귀국"}];
+const DAYS=[{k:"d1",d:"1/26",w:"화",n:"마쓰야마 → 하네다 · 아사쿠사"},{k:"d2",d:"1/27",w:"수",n:"스카이트리 · 우에노 · 신주쿠"},{k:"d3",d:"1/28",w:"목",n:"하라주쿠 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 긴자 · 귀국"}];
 let n=0;const I=(day,time,title,dur,book,memo,spot,map)=>({id:"i"+(++n),day,time,title,dur:dur||"",book:book||"",memo:memo||"",spot:spot||"",map:map||""});
 const DEF={items:[
-I("d1","07:00","인천공항 출발","약 2시간 20분","need","항공편 미정 · 기내에서 Visit Japan Web QR 준비"),I("d1","11:30","하네다 공항 도착","","","Suica 충전 · 케이큐선 직통으로 아사쿠사역까지 약 45분"),I("d1","13:00","호텔에 짐 맡기기 & 점심 (텐동)","1시간 30분","","","아사쿠사 텐동"),I("d1","15:00","리치몬드호텔 체크인 & 휴식","2시간","need","2인 · 더블 또는 트윈","리치몬드호텔 프리미어 아사쿠사 인터내셔널","Richmond Hotel Premier Asakusa International"),I("d1","17:00","센소지 & 나카미세 거리 (야경)","1시간 30분","","불 켜진 본당과 오층탑 · 낮에는 붐벼서 저녁이 한산해요","아사쿠사 센소지","Senso-ji"),I("d1","18:30","저녁 (몬자야키)","1시간 30분","","","아사쿠사 몬자야키"),I("d1","20:00","스미다 강변 산책","40분","","강 건너 스카이트리 야경","스미다 공원","Sumida Park"),
+I("d1","14:10","마쓰야마 공항 출발","약 1시간 25분","","국내선 · 하네다행 · 출발 1시간 전 공항 도착"),I("d1","15:35","하네다 공항 도착","","","Suica 충전 · 케이큐선 직통으로 아사쿠사역까지 약 45분"),I("d1","16:45","리치몬드호텔 체크인","45분","need","2인 · 더블 또는 트윈","리치몬드호텔 프리미어 아사쿠사 인터내셔널","Richmond Hotel Premier Asakusa International"),I("d1","17:30","센소지 & 나카미세 거리 (야경)","1시간 30분","","불 켜진 본당과 오층탑 · 저녁이라 한산해요","아사쿠사 센소지","Senso-ji"),I("d1","19:00","저녁 (몬자야키)","1시간 30분","","","아사쿠사 몬자야키"),I("d1","20:30","스미다 강변 산책","40분","","강 건너 스카이트리 야경","스미다 공원","Sumida Park"),
 I("d2","08:00","조식 & 준비","1시간 30분"),I("d2","09:30","도쿄 스카이트리","2시간","need","숙소에서 걸어서 20분 · 오전이 덜 붐벼요 · 온라인 예매가 더 싸요","도쿄 스카이트리","Tokyo Skytree"),I("d2","12:00","우에노 공원 & 아메요코 시장","2시간 30분","","점심은 시장 노점·간식 · 드럭스토어 쇼핑","우에노 아메요코","Ameyoko"),I("d2","15:00","숙소 휴식","1시간 30분"),I("d2","17:00","도쿄도청 전망대 (신주쿠)","1시간","","무료 · 해 질 녘 후지산이 보이기도 해요","도쿄도청 전망대","Tokyo Metropolitan Government Building"),I("d2","18:30","저녁 (오모이데 요코초)","2시간","","좁은 골목 꼬치집 · 자리 나는 곳으로","신주쿠 오모이데 요코초","Omoide Yokocho"),
 I("d3","08:30","조식 (카페 모닝)","1시간"),I("d3","10:00","메이지 신궁","1시간 30분","","숲길 산책 · 신사 참배","메이지 신궁","Meiji Jingu"),I("d3","11:30","하라주쿠 다케시타 거리 & 오모테산도","2시간","","크레페 · 편집숍","하라주쿠 다케시타 거리","Takeshita Street"),I("d3","13:30","점심","1시간","","식당 미정"),I("d3","15:00","시부야 스크램블 교차로 & 쇼핑","2시간","","스타벅스 2층에서 교차로 내려다보기","시부야 스크램블 교차로","Shibuya Scramble Crossing"),I("d3","17:00","시부야 스카이 (일몰)","1시간 30분","need","일몰 시간대는 빨리 매진돼요","시부야 스카이","Shibuya Sky"),I("d3","19:00","저녁 (야키니쿠)","2시간","need","2인 예약 · 시부야 또는 아사쿠사로 돌아와서","도쿄 야키니쿠"),
-I("d4","07:30","체크아웃 & 짐 맡기기","30분","","호텔 프런트에 짐 보관"),I("d4","08:00","츠키지 장외시장 아침","2시간","","아사쿠사선으로 히가시긴자까지 환승 없이 · 해산물 덮밥 · 계란말이","츠키지 장외시장","Tsukiji Outer Market"),I("d4","10:30","긴자 쇼핑","2시간","","유니클로 긴자 · 무인양품 · 면세는 여권 지참","도쿄 긴자","Ginza"),I("d4","12:30","점심","1시간","","식당 미정"),I("d4","14:00","호텔에서 짐 찾고 공항 이동","약 1시간","","아사쿠사역에서 하네다 직통"),I("d4","18:00","하네다 출발","약 2시간 30분","need","항공편 미정"),
-I("d4","저녁","인천 도착","","","여행 종료")],
+I("d4","07:30","체크아웃 & 짐 맡기기","30분","","호텔 프런트에 짐 보관"),I("d4","08:00","츠키지 장외시장 아침","2시간","","아사쿠사선으로 히가시긴자까지 환승 없이 · 해산물 덮밥 · 계란말이","츠키지 장외시장","Tsukiji Outer Market"),I("d4","10:30","긴자 쇼핑","2시간","","유니클로 긴자 · 무인양품 · 면세는 여권 지참","도쿄 긴자","Ginza"),I("d4","12:30","점심","1시간","","식당 미정"),I("d4","14:00","아사쿠사 기념품 쇼핑 & 카페","2시간","","나카미세·캇파바시 도구거리 · 숙소 근처라 짐 찾기 편해요","캇파바시 도구거리","Kappabashi Street"),I("d4","16:30","호텔에서 짐 찾고 공항 이동","약 1시간","","아사쿠사역에서 하네다 직통"),I("d4","17:40","하네다 도착 · 탑승 수속 & 면세점","2시간"),I("d4","19:40","하네다 출발","약 2시간 20분","","한국행 · 출발 2시간 전 공항 도착"),
+I("d4","22:00","한국 도착","","","여행 종료")],
 packing:[{id:"p1",t:"여권 2명분 + 여행자 보험",on:false},{id:"p2",t:"돼지코(11자 변환 어댑터) + 보조배터리",on:false},{id:"p3",t:"패딩·목도리 (아침저녁 0°C 근처)",on:false},{id:"p4",t:"편한 운동화 (하루 2만 보)",on:false},{id:"p5",t:"엔화 현금 + 트래블 카드",on:false},{id:"p6",t:"립밤·보습제 (매우 건조)",on:false}]};
 const $=s=>document.querySelector(s);
 // 함께 가는 사람 모두 같은 저장 공간을 써요. 나트랑 여행과 같은 Firebase 프로젝트 안에서 공간만 따로 써요.
@@ -585,6 +585,24 @@ try{await ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleSt
 catch(e){if(den(e)){canWrite=false;costRW=false;pRW=false;if(prev)S=prev;prev=null;$("#undo").hidden=true;render();status("저장하지 못했어요. 새로고침한 뒤 다시 해주세요.",true)}else status("저장하지 못했어요. 잠시 후 다시 해주세요.",true)}
 busy=false;if(queued){queued=false;save()}
 }
+// 항공편 확정(마쓰야마 14:10→하네다 15:35, 하네다 19:40 출발) 전에 저장된 기본 일정을 한 번 고쳐요.
+// 처음 기본값 그대로인 항목만 바꾸고, 직접 고친 항목은 건드리지 않아요. 다시 실행돼도 바뀌는 것이 없어요.
+function fixFlights(){const it=S.items;if(!Array.isArray(it))return false;let ch=false;
+const f=(t,tm)=>it.find(x=>x.title===t&&(tm===undefined||x.time===tm));
+const drop=t=>{const i=it.findIndex(x=>x.title===t);if(i>=0){it.splice(i,1);ch=true}};
+const set=(x,v)=>{if(x){Object.assign(x,v);ch=true;return true}return false};
+drop("인천공항 출발");drop("호텔에 짐 맡기기 & 점심 (텐동)");
+if(set(f("하네다 공항 도착","11:30"),{time:"15:35"})&&!f("마쓰야마 공항 출발"))it.push({id:"i"+Date.now()+"a",day:"d1",time:"14:10",title:"마쓰야마 공항 출발",dur:"약 1시간 25분",book:"",memo:"국내선 · 하네다행 · 출발 1시간 전 공항 도착",spot:"",map:""});
+set(f("리치몬드호텔 체크인 & 휴식","15:00"),{title:"리치몬드호텔 체크인",time:"16:45",dur:"45분"});
+set(f("센소지 & 나카미세 거리 (야경)","17:00"),{time:"17:30",memo:"불 켜진 본당과 오층탑 · 저녁이라 한산해요"});
+set(f("저녁 (몬자야키)","18:30"),{time:"19:00"});
+set(f("스미다 강변 산책","20:00"),{time:"20:30"});
+if(set(f("호텔에서 짐 찾고 공항 이동","14:00"),{time:"16:30"})){
+if(!f("아사쿠사 기념품 쇼핑 & 카페"))it.push({id:"i"+Date.now()+"b",day:"d4",time:"14:00",title:"아사쿠사 기념품 쇼핑 & 카페",dur:"2시간",book:"",memo:"나카미세·캇파바시 도구거리 · 숙소 근처라 짐 찾기 편해요",spot:"캇파바시 도구거리",map:"Kappabashi Street"});
+if(!f("하네다 도착 · 탑승 수속 & 면세점"))it.push({id:"i"+Date.now()+"c",day:"d4",time:"17:40",title:"하네다 도착 · 탑승 수속 & 면세점",dur:"2시간",book:"",memo:"",spot:"",map:""})}
+set(f("하네다 출발","18:00"),{time:"19:40",dur:"약 2시간 20분",book:"",memo:"한국행 · 출발 2시간 전 공항 도착"});
+set(f("인천 도착","저녁"),{title:"한국 도착",time:"22:00"});
+return ch}
 function change(fn){prev=JSON.parse(JSON.stringify(S));fn();$("#undo").hidden=false;render();save();setTimeout(autoGeo,800)}
 function openDlg(id,day,pre){editId=id;{const y=id?S.items.find(z=>z.id===id):pre;POS=y&&okLL(y.lat,y.lng)?{lat:y.lat,lng:y.lng}:null;AUTO=!!(POS&&y.auto);UNLOC=!POS&&!!y&&y.geo==="off";showLoc();$("#f-gurl").value=y&&y.gurl||"";gmsg()}const x=id?S.items.find(z=>z.id===id):Object.assign({day,time:"",title:"",dur:"",book:"",memo:"",spot:"",map:""},pre||{});if(!x)return;
 $("#dlgt").textContent=id?"일정 수정":"일정 추가";$("#f-day").innerHTML=DAYS.map(d=>`<option value="${d.k}">${d.d}(${d.w}) ${esc(d.n)}</option>`).join("");
@@ -708,7 +726,7 @@ if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요
 try{ref=db.doc("trip/plan")}catch(e){status("공유 저장소에 연결하지 못했어요.",true);return}
 const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침(Ctrl+F5)해 주세요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
 ref.onSnapshot({includeMetadataChanges:true},s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
-if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
+if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy&&canWrite&&fixFlights()){render();save();return}if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
 else if(!s.metadata.fromCache){status("실시간 공유 중");if(!seeded){seeded=true;ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")}).catch(()=>{})}}render();if(!s.metadata.fromCache)setTimeout(autoGeo,800)},
 e=>{clearTimeout(tm);status("공유 저장소 연결이 끊겼어요. 새로고침해 주세요.",true)});
 let uid=null;
