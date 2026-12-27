@@ -319,7 +319,8 @@ a.lnk{font-size:14px;white-space:nowrap}
 <li>큰 가게·편의점은 카드가 되지만, <b>라멘 식권기·작은 식당·신사</b>는 현금만 받는 곳이 많아요.</li>
 <li>현금은 <b>편의점 ATM</b>(세븐일레븐 등)에서 해외 카드로 뽑을 수 있어요. 트래블 카드가 수수료가 적어요.</li>
 <li>가격표의 <b>税込</b>는 세금 포함, <b>税抜</b>는 세금 별도(10% 추가)예요.</li>
-<li>한 가게에서 <b>5,000엔 이상</b> 사면 면세가 돼요. 여권을 꼭 챙겨요.</li>
+<li>면세는 2026년 11월부터 <b>환급 방식</b>이에요. 한 가게에서 하루 세전 <b>5,000엔 이상</b> 사면, 세금까지 낸 뒤 공항에서 돌려받아요. 살 때 여권이 필요해요.</li>
+<li>공항에서는 <b>짐을 부치기 전에</b> 면세 단말에 여권을 대요. 한 영수증에서 하나라도 먹거나 쓰면 그 영수증은 환급이 안 돼요.</li>
 <li>계산할 때 돈은 손이 아니라 <b>계산대 트레이</b>에 올려요.</li>
 </ul></div></details>
 <details class="pan acc"><summary><span class="aic" aria-hidden="true">🚇</span><span class="atx"><b>이동</b><small>Suica, 지하철, 공항 가는 법</small></span></summary><div class="abd"><ul class="il">
@@ -356,10 +357,12 @@ a.lnk{font-size:14px;white-space:nowrap}
 <details class="pan acc"><summary><span class="aic" aria-hidden="true">📝</span><span class="atx"><b>알아두기</b><small>우리 여행 메모</small></span></summary><div class="abd"><ul class="notes">
 <li>1월 말 도쿄는 맑고 건조해요. 낮 9–10°C, 아침저녁 0–2°C라 패딩이 필요해요.</li>
 <li>이동은 지하철·JR이 기본. 교통카드(Suica)를 휴대폰에 넣어두면 편해요.</li>
-<li>인기 야키니쿠·스시집, 스카이트리·시부야 스카이는 미리 예약하기.</li>
+<li>시부야 스카이는 <b>1/14(목) 0시</b>에 예매가 열려요. 노을 시간은 몇 분 만에 매진돼요.</li>
+<li>히키니쿠토코메, Takibiya, Balcony by 6th는 미리 예약하기.</li>
+<li>1/27(수)은 도매시장 휴무라 츠키지에 쉬는 가게가 많아요. 그래서 1/29(금)에 가요.</li>
 <li>한국인 90일 무비자. Visit Japan Web 등록하면 입국이 빨라요.</li>
 <li>리치몬드호텔 체크인·체크아웃 시간은 예약 확인서로 확인하기.</li>
-<li>항공편: 1/26 마쓰야마 14:10 → 하네다 15:35, 1/29 하네다 19:40 → 한국. 일부 식당은 아직 미정이에요.</li>
+<li>항공편: 1/26 마쓰야마 14:10 → 하네다 15:35, 1/29 하네다 19:40 → 한국.</li>
 </ul></div></details>
 </div>
 </section>
@@ -430,14 +433,38 @@ a.lnk{font-size:14px;white-space:nowrap}
 <script src="firebase-config.js"></script>
 <script>
 {
-const DAYS=[{k:"d1",d:"1/26",w:"화",n:"마쓰야마 → 하네다 · 아사쿠사"},{k:"d2",d:"1/27",w:"수",n:"스카이트리 · 우에노 · 신주쿠"},{k:"d3",d:"1/28",w:"목",n:"하라주쿠 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 긴자 · 귀국"}];
+const DAYS=[{k:"d1",d:"1/26",w:"화",n:"마쓰야마 → 하네다 · 아사쿠사"},{k:"d2",d:"1/27",w:"수",n:"아메요코 · 긴자 쇼핑 · 아자부다이힐스"},{k:"d3",d:"1/28",w:"목",n:"오모테산도 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 갓파바시 · 귀국"}];
 let n=0;const I=(day,time,title,dur,book,memo,spot,map)=>({id:"i"+(++n),day,time,title,dur:dur||"",book:book||"",memo:memo||"",spot:spot||"",map:map||""});
+// 2차 일정(맛집·쇼핑 위주). 저장된 일정에는 applyR2가 한 번만 반영해요.
+const R=(id,day,time,title,dur,book,memo,spot,map,lat,lng)=>({id:"r2-"+id,day,time,title,dur,book,memo,spot,map,...(lat?{lat,lng}:{})});
+const R2=[
+R("monja","d1","19:00","저녁 몬자야키 (카노야)","1시간 30분","","명란 떡 몬자 · 1인 2,000~3,000엔 · 23시까지","아사쿠사 몬자 카노야","Asakusa Monja Kanoya",35.713526,139.794181),
+R("ameyoko","d2","10:30","아메요코 시장","1시간 30분","","10시 숙소 출발 · 간식, 화장품, 운동화 · 끝나면 긴자선으로 긴자까지 환승 없이","우에노 아메요코","Ameyoko",35.7098,139.7746),
+R("itoya","d2","12:30","이토야 (문구)","1시간","","긴자 2초메 · 10~20시 · 여권 챙기기","긴자 이토야","Ginza Itoya",35.673127,139.767214),
+R("standard","d2","13:30","스탠다드 프로덕트","40분","","마로니에 게이트 긴자2 6층 · 11~21시","스탠다드 프로덕트 긴자","Standard Products Ginza Marronnier Gate 2",35.673792,139.76498),
+R("bairin","d2","14:20","점심 돈카츠 (긴자 바이린)","50분","","긴자 7초메 지하 · 흑돼지 로스카츠 · 1인 2,000~3,000엔 · 예약 안 받아요","긴자 바이린","Tonkatsu Ginza Bairin Honten",35.669586,139.762748),
+R("cdg","d2","15:20","꼼데가르송","40분","","긴자 6초메 · 11~20시 · 찾는 게 없으면 긴자 미츠코시 매장","꼼데가르송 긴자","COMME des GARCONS Ginza 6-9-5",35.670436,139.763143),
+R("g6","d2","16:00","긴자 식스","1시간","","10:30~20:30 · 옥상 정원","긴자 식스","GINZA SIX",35.669769,139.764176),
+R("asics","d2","17:10","아식스 긴자","50분","","긴자 8초메 · 평일 19시까지라 늦지 않게","아식스 긴자","Asics Tokyo Ginza",35.669796,139.760007),
+R("azabu","d2","18:20","아자부다이힐스 마켓","40분","","긴자역에서 히비야선으로 가미야초역 · 식품점 30곳쯤 · 20시까지","아자부다이힐스 마켓","Azabudai Hills Market",35.661514,139.740699),
+R("balcony","d2","19:00","저녁 Balcony by 6th","1시간 30분","need","아자부다이힐스 타워플라자 3층 · 1인 3,000~8,000엔 · 예약 권장","발코니 바이 식스 아자부다이힐스","Balcony by 6th Azabudai Hills",35.661244,139.740619),
+R("tower","d2","20:30","도쿄 타워 야경","30분","","아자부다이힐스에서 걸어가며 보기","도쿄 타워","Tokyo Tower",35.6586,139.7454),
+R("omote","d3","10:45","오모테산도 & 캣스트리트","2시간","","10시 숙소 출발 · 긴자선으로 오모테산도역까지 환승 없이 · 패션, 편집숍","오모테산도 캣스트리트","Cat Street Harajuku",35.6667,139.7057),
+R("hikiniku","d3","13:00","점심 히키니쿠토코메 (함바그)","1시간","need","예약 필수 · 1인 2,000~3,000엔 · 안 되면 규카츠 모토무라 시부야","히키니쿠토코메 시부야","Hikiniku to Come Shibuya",35.659287,139.697592),
+R("parco","d3","14:15","시부야 파르코 & 로프트","1시간 50분","","닌텐도, 포켓몬 매장 · 지하 식당가에서 디저트나 간식","시부야 파르코","Shibuya PARCO",35.662,139.6988),
+R("sky","d3","16:20","시부야 스카이 (노을 → 야경)","1시간 20분","need","1/14(목) 0시 예매 시작 · 해 지는 시각 17:04쯤 · 온라인 3,400엔 · 여권 원본 필요 · 가방은 46층 라커","시부야 스카이","Shibuya Sky",35.658672,139.701985),
+R("cross","d3","17:45","스크램블 교차로 & 미야시타 파크","50분","","","시부야 스크램블 교차로","Shibuya Scramble Crossing",35.6595,139.7005),
+R("takibi","d3","18:45","저녁 야키니쿠 (Takibiya)","1시간 30분","need","시부야 1초메 · 23시까지 · 예약 권장","시부야 야키니쿠 타키비야","Takibiya Shibuya",35.660481,139.70261),
+R("donki","d3","20:20","메가 돈키호테 시부야","1시간","","과자, 화장품, 약","메가 돈키호테 시부야","MEGA Don Quijote Shibuya Honten",35.6605,139.6976),
+R("out","d4","10:00","체크아웃 & 짐 맡기기","20분","","호텔 프런트에 짐 보관 · 체크아웃 마감 시간 확인","",""),
+R("tsukiji","d4","10:40","츠키지 장외시장","1시간 30분","","아사쿠사선으로 히가시긴자까지 환승 없이 · 계란말이, 해산물 덮밥 · 14시쯤부터 닫는 가게가 많아요","츠키지 장외시장","Tsukiji Outer Market",35.6655,139.7707),
+R("kappa","d4","13:00","갓파바시 주방거리","1시간 15분","","그릇, 칼, 음식 모형 · 칼은 꼭 부치는 짐에","캇파바시 도구거리","Kappabashi Street",35.7142,139.7885),
+R("souv","d4","14:30","나카미세 기념품 & 돈키호테 아사쿠사","1시간","","마지막 쇼핑 · 환급받을 물건과 영수증 모아두기","아사쿠사 나카미세 거리","Nakamise Shopping Street",35.7119,139.7964),
+R("gyu","d4","15:30","이른 저녁 규카츠 (아사쿠사 규카츠)","50분","","1인 2,000~3,000엔","아사쿠사 규카츠","Asakusa Gyukatsu",35.710767,139.795952)];
 const DEF={items:[
-I("d1","14:10","마쓰야마 공항 출발","약 1시간 25분","","국내선 · 하네다행 · 출발 1시간 전 공항 도착"),I("d1","15:35","하네다 공항 도착","","","Suica 충전 · 케이큐선 직통으로 아사쿠사역까지 약 45분"),I("d1","16:45","리치몬드호텔 체크인","45분","need","2인 · 더블 또는 트윈","리치몬드호텔 프리미어 아사쿠사 인터내셔널","Richmond Hotel Premier Asakusa International"),I("d1","17:30","센소지 & 나카미세 거리 (야경)","1시간 30분","","불 켜진 본당과 오층탑 · 저녁이라 한산해요","아사쿠사 센소지","Senso-ji"),I("d1","19:00","저녁 (몬자야키)","1시간 30분","","","아사쿠사 몬자야키"),I("d1","20:30","스미다 강변 산책","40분","","강 건너 스카이트리 야경","스미다 공원","Sumida Park"),
-I("d2","08:00","조식 & 준비","1시간 30분"),I("d2","09:30","도쿄 스카이트리","2시간","need","숙소에서 걸어서 20분 · 오전이 덜 붐벼요 · 온라인 예매가 더 싸요","도쿄 스카이트리","Tokyo Skytree"),I("d2","12:00","우에노 공원 & 아메요코 시장","2시간 30분","","점심은 시장 노점·간식 · 드럭스토어 쇼핑","우에노 아메요코","Ameyoko"),I("d2","15:00","숙소 휴식","1시간 30분"),I("d2","17:00","도쿄도청 전망대 (신주쿠)","1시간","","무료 · 해 질 녘 후지산이 보이기도 해요","도쿄도청 전망대","Tokyo Metropolitan Government Building"),I("d2","18:30","저녁 (오모이데 요코초)","2시간","","좁은 골목 꼬치집 · 자리 나는 곳으로","신주쿠 오모이데 요코초","Omoide Yokocho"),
-I("d3","08:30","조식 (카페 모닝)","1시간"),I("d3","10:00","메이지 신궁","1시간 30분","","숲길 산책 · 신사 참배","메이지 신궁","Meiji Jingu"),I("d3","11:30","하라주쿠 다케시타 거리 & 오모테산도","2시간","","크레페 · 편집숍","하라주쿠 다케시타 거리","Takeshita Street"),I("d3","13:30","점심","1시간","","식당 미정"),I("d3","15:00","시부야 스크램블 교차로 & 쇼핑","2시간","","스타벅스 2층에서 교차로 내려다보기","시부야 스크램블 교차로","Shibuya Scramble Crossing"),I("d3","17:00","시부야 스카이 (일몰)","1시간 30분","need","일몰 시간대는 빨리 매진돼요","시부야 스카이","Shibuya Sky"),I("d3","19:00","저녁 (야키니쿠)","2시간","need","2인 예약 · 시부야 또는 아사쿠사로 돌아와서","도쿄 야키니쿠"),
-I("d4","07:30","체크아웃 & 짐 맡기기","30분","","호텔 프런트에 짐 보관"),I("d4","08:00","츠키지 장외시장 아침","2시간","","아사쿠사선으로 히가시긴자까지 환승 없이 · 해산물 덮밥 · 계란말이","츠키지 장외시장","Tsukiji Outer Market"),I("d4","10:30","긴자 쇼핑","2시간","","유니클로 긴자 · 무인양품 · 면세는 여권 지참","도쿄 긴자","Ginza"),I("d4","12:30","점심","1시간","","식당 미정"),I("d4","14:00","아사쿠사 기념품 쇼핑 & 카페","2시간","","나카미세·캇파바시 도구거리 · 숙소 근처라 짐 찾기 편해요","캇파바시 도구거리","Kappabashi Street"),I("d4","16:30","호텔에서 짐 찾고 공항 이동","약 1시간","","아사쿠사역에서 하네다 직통"),I("d4","17:40","하네다 도착 · 탑승 수속 & 면세점","2시간"),I("d4","19:40","하네다 출발","약 2시간 20분","","한국행 · 출발 2시간 전 공항 도착"),
-I("d4","22:00","한국 도착","","","여행 종료")],
+I("d1","14:10","마쓰야마 공항 출발","약 1시간 25분","","국내선 · 하네다행 · 출발 1시간 전 공항 도착"),I("d1","15:35","하네다 공항 도착","","","Suica 충전 · 케이큐선 직통으로 아사쿠사역까지 약 45분"),I("d1","16:45","리치몬드호텔 체크인","45분","need","2인 · 더블 또는 트윈","리치몬드호텔 프리미어 아사쿠사 인터내셔널","Richmond Hotel Premier Asakusa International"),I("d1","17:30","센소지 & 나카미세 거리 (야경)","1시간 30분","","불 켜진 본당과 오층탑 · 저녁이라 한산해요","아사쿠사 센소지","Senso-ji"),I("d1","20:30","스미다 강변 산책","40분","","강 건너 스카이트리 야경","스미다 공원","Sumida Park"),
+I("d4","16:30","호텔에서 짐 찾고 공항 이동","약 1시간","","아사쿠사역에서 하네다 직통"),I("d4","17:40","하네다 도착 · 탑승 수속 & 면세점","2시간","","짐 부치기 전에 면세 환급 단말부터 · 여권, 산 물건 준비"),I("d4","19:40","하네다 출발","약 2시간 20분","","한국행 · 출발 2시간 전 공항 도착"),
+I("d4","22:00","한국 도착","","","여행 종료"),...R2],
 packing:[{id:"p1",t:"여권 2명분 + 여행자 보험",on:false},{id:"p2",t:"돼지코(11자 변환 어댑터) + 보조배터리",on:false},{id:"p3",t:"패딩·목도리 (아침저녁 0°C 근처)",on:false},{id:"p4",t:"편한 운동화 (하루 2만 보)",on:false},{id:"p5",t:"엔화 현금 + 트래블 카드",on:false},{id:"p6",t:"립밤·보습제 (매우 건조)",on:false}]};
 const $=s=>document.querySelector(s);
 // 함께 가는 사람 모두 같은 저장 공간을 써요. 나트랑 여행과 같은 Firebase 프로젝트 안에서 공간만 따로 써요.
@@ -466,7 +493,7 @@ const gl=x=>{const ll=okLL(x.lat,x.lng),q=ll?x.lat.toFixed(6)+","+x.lng.toFixed(
 return {map:okG(x.gurl)?x.gurl.trim():n?GM(n):ll?GM(q):"",walk:n?WK(n):ll?WK(q):""}};
 const lkx=x=>{const g=gl(x);if(!g.map&&!x.spot)return "";return `<div class="lk">${x.spot?`<a href="${esc(NV(x.spot))}" target="_blank" rel="noopener">소개 보기</a>`:""}${g.map?`<a href="${esc(g.map)}" target="_blank" rel="noopener">지도</a>`:""}${g.walk?`<a href="${esc(g.walk)}" target="_blank" rel="noopener">걸어서 길찾기</a>`:""}</div>`};
 const lk=(spot,map)=>(spot||map)?`<div class="lk">${spot?`<a href="${esc(NV(spot))}" target="_blank" rel="noopener">소개 보기</a>`:""}${map?`<a href="${esc(GM(map))}" target="_blank" rel="noopener">지도</a>`:""}</div>`:"";
-const MORE=[["팀랩 플래닛","물에 발 담그고 걷는 디지털 아트 · 예약 필수","팀랩 플래닛 도쿄","teamLab Planets Tokyo"],["도쿄 타워","붉은 철탑, 시바 공원에서 보는 야경","도쿄 타워","Tokyo Tower"],["오다이바","레인보우 브리지 야경, 실물 크기 건담","도쿄 오다이바","Odaiba"],["캇파바시 도구 거리","숙소 근처 주방용품 골목, 칼·그릇 쇼핑","캇파바시 도구거리","Kappabashi Street"]];
+const MORE=[["팀랩 플래닛","물에 발 담그고 걷는 디지털 아트 · 예약 필수","팀랩 플래닛 도쿄","teamLab Planets Tokyo"],["도쿄 스카이트리","숙소에서 걸어서 20분 · 온라인 예매가 더 싸요","도쿄 스카이트리","Tokyo Skytree"],["오다이바","레인보우 브리지 야경, 실물 크기 건담","도쿄 오다이바","Odaiba"],["메이지 신궁","오모테산도 옆 숲길 산책","메이지 신궁","Meiji Jingu"]];
 document.querySelectorAll(".walkto").forEach(a=>a.href=WALK);document.querySelectorAll(".mapto").forEach(a=>a.href=MAP);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let S=JSON.parse(JSON.stringify(DEF)),prev=null,ref=null,canWrite=true,busy=false,queued=false,sel="all",editId=null;
@@ -603,6 +630,49 @@ if(!f("하네다 도착 · 탑승 수속 & 면세점"))it.push({id:"i"+Date.now(
 set(f("하네다 출발","18:00"),{time:"19:40",dur:"약 2시간 20분",book:"",memo:"한국행 · 출발 2시간 전 공항 도착"});
 set(f("인천 도착","저녁"),{title:"한국 도착",time:"22:00"});
 return ch}
+// 맛집·쇼핑 위주의 2차 일정을 저장된 일정에 한 번만 반영해요.
+// 처음 기본값 그대로인 항목만 바꿔요. 직접 넣거나 고친 항목, 예약 완료한 항목, 비용이 연결된 항목은 그대로 둬요.
+const R1=[["d1","19:00","저녁 (몬자야키)"],["d2","08:00","조식 & 준비"],["d2","09:30","도쿄 스카이트리"],["d2","12:00","우에노 공원 & 아메요코 시장"],["d2","15:00","숙소 휴식"],["d2","17:00","도쿄도청 전망대 (신주쿠)"],["d2","18:30","저녁 (오모이데 요코초)"],["d3","08:30","조식 (카페 모닝)"],["d3","10:00","메이지 신궁"],["d3","11:30","하라주쿠 다케시타 거리 & 오모테산도"],["d3","13:30","점심"],["d3","15:00","시부야 스크램블 교차로 & 쇼핑"],["d3","17:00","시부야 스카이 (일몰)"],["d3","19:00","저녁 (야키니쿠)"],["d4","07:30","체크아웃 & 짐 맡기기"],["d4","08:00","츠키지 장외시장 아침"],["d4","10:30","긴자 쇼핑"],["d4","12:30","점심"],["d4","14:00","아사쿠사 기념품 쇼핑 & 카페"]];
+async function applyR2(db){const has=()=>(S.items||[]).some(x=>String(x.id).startsWith("r2-"));
+if(!Array.isArray(S.items)||has())return;
+const used=new Set((await db.collection("costs").get({source:"server"})).docs.map(d=>String((d.data()||{}).item||"")));
+await db.doc("trip/plan-before-r2").set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")});
+if(has())return;
+S.items=S.items.filter(x=>x.book==="done"||used.has(x.id)||!R1.some(r=>r[0]===x.day&&r[1]===x.time&&r[2]===x.title)).concat(JSON.parse(JSON.stringify(R2)));
+const h=S.items.find(x=>x.title==="하네다 도착 · 탑승 수속 & 면세점"&&!x.memo);if(h)h.memo="짐 부치기 전에 면세 환급 단말부터 · 여권, 산 물건 준비";
+render();await save()}
+// 쇼핑정보 추천 목록을 한 번만 넣어요. 표시 문서(shopinfo-seed)가 있으면 다시 넣지 않아서, 지운 항목이 되살아나지 않아요.
+const SEED=[
+["info","한국에 못 가져오는 약","","이브(EVE), 파브론, 루루 일부는 한국 반입 제한 성분이 들어 있어요. 약을 살 땐 성분 확인: 알릴이소프로필아세틸우레아, 코데인, 디히드로코데인, 덱스트로메토르판","","https://whic.mofa.go.kr/whic/safety/info_view.jsp?idx=16961"],
+["info","한국에 못 가져오는 음식","","육포, 소시지, 고기가 든 도시락 같은 육가공품, 생과일, 컵에 든 곤약젤리는 사 오지 않기"],
+["info","한국 입국 면세 한도","1인 800달러","두 사람 한도를 합칠 수 없어요. 술은 별도로 합계 2L, 400달러까지. 넘으면 자진신고가 유리해요"],
+["info","일본 면세는 공항에서 환급","세전 5,000엔 이상","한 매장 하루 기준 · 짐 부치기 전에 면세 단말부터 · 영수증 하나에서 하나라도 먹거나 쓰면 그 영수증은 환급 안 돼요"],
+["place","이토야","","1/27 12:30 · 10~20시 · 문구","긴자 2초메","Ginza Itoya"],
+["place","스탠다드 프로덕트","","1/27 13:30 · 11~21시 · 시부야 마크시티 1층에도 있어요","마로니에 게이트 긴자2 6층","Standard Products Ginza Marronnier Gate 2"],
+["place","꼼데가르송","","1/27 15:20 · 11~20시 · 사이즈가 없으면 긴자 미츠코시 매장","긴자 6초메","COMME des GARCONS Ginza 6-9-5"],
+["place","긴자 식스","","1/27 16:00 · 10:30~20:30","긴자 6초메","GINZA SIX"],
+["place","아식스 긴자","","1/27 17:10 · 평일 11~19시","긴자 8초메","Asics Tokyo Ginza"],
+["place","시부야 파르코","","1/28 14:15 · 닌텐도, 포켓몬 매장","시부야","Shibuya PARCO"],
+["place","메가 돈키호테","","1/28 20:20 · 과자, 화장품, 생활용품","시부야","MEGA Don Quijote Shibuya Honten"],
+["place","갓파바시 주방거리","","1/29 13:00 · 그릇, 칼, 음식 모형","아사쿠사","Kappabashi Street"],
+["item","만년필 · 볼펜 · 노트","","선물용으로 좋아요. 마스킹테이프, 편지지도 함께 보기","이토야"],
+["item","식기 · 수건 · 생활소품","300~500엔","부피가 커지기 쉬우니 가벼운 것 위주로","스탠다드 프로덕트"],
+["item","꼼데가르송 PLAY 티셔츠 · 가디건","","매장마다 파는 라인이 달라요. 한국 가격과 비교하고 사기","꼼데가르송"],
+["item","아식스 러닝화 · 운동화","","한국에 없는 색 위주로. 발볼과 사이즈는 꼭 신어보기","아식스 긴자"],
+["item","닌텐도 · 포켓몬 굿즈","","매장 한정품 먼저 보기","시부야 파르코"],
+["item","식칼 · 그릇 · 젓가락","","칼은 기내 반입 금지, 꼭 부치는 짐에","갓파바시"],
+["item","휴족시간","6매 500~800엔","많이 걷는 여행이라 첫날 사서 써도 좋아요. 쓸 것은 환급받을 것과 따로 계산","돈키호테 · 드럭스토어"],
+["item","동전파스 (로이히츠보코)","","부모님 선물로 인기","돈키호테 · 드럭스토어"],
+["item","퍼펙트휩 폼클렌징","","가볍고 나눠 주기 좋아요. 부치는 짐에","돈키호테 · 드럭스토어"],
+["item","피노 헤어팩","800엔 안팎","통이 커서 무게 생각하고 사기. 부치는 짐에","마츠모토키요시 · 돈키호테"],
+["item","블랙썬더 초콜릿","한 봉지 300~600엔","회사, 친구 선물용","돈키호테"],
+["item","훈와리메이진 (콩가루 떡과자)","300~400엔","잘 부서지니 기내 가방에","돈키호테"],
+["item","산토리 가쿠빈 위스키","1,500~1,900엔","술 면세 한도(2L, 400달러) 안에서. 부치는 짐에","돈키호테"],
+["item","도쿄 바나나 · 과자 선물세트","","무겁지 않게 마지막에 사기","하네다 공항"]
+].map((x,i)=>({id:"r2s-"+i,ts:1798340000000-i*1000,cat:x[0],title:x[1],price:x[2],memo:x[3],where:x[4]||"",url:x[5]?(/^https/.test(x[5])?x[5]:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[5])):""}));
+async function seedShop(db){const m=db.doc("trip/shopinfo-seed"),d=db.doc("trip/shopinfo");if((await m.get({source:"server"})).exists)return;
+const g=await d.get({source:"server"}),cur=g.exists&&Array.isArray((g.data()||{}).list)?g.data().list:[];
+await d.set({list:[...cur.filter(x=>!String(x.id).startsWith("r2s-")),...SEED],updated:Date.now()});await m.set({done:true})}
 function change(fn){prev=JSON.parse(JSON.stringify(S));fn();$("#undo").hidden=false;render();save();setTimeout(autoGeo,800)}
 function openDlg(id,day,pre){editId=id;{const y=id?S.items.find(z=>z.id===id):pre;POS=y&&okLL(y.lat,y.lng)?{lat:y.lat,lng:y.lng}:null;AUTO=!!(POS&&y.auto);UNLOC=!POS&&!!y&&y.geo==="off";showLoc();$("#f-gurl").value=y&&y.gurl||"";gmsg()}const x=id?S.items.find(z=>z.id===id):Object.assign({day,time:"",title:"",dur:"",book:"",memo:"",spot:"",map:""},pre||{});if(!x)return;
 $("#dlgt").textContent=id?"일정 수정":"일정 추가";$("#f-day").innerHTML=DAYS.map(d=>`<option value="${d.k}">${d.d}(${d.w}) ${esc(d.n)}</option>`).join("");
@@ -721,12 +791,12 @@ $("#ihow").innerHTML=inApp?`<p>지금은 카카오톡 같은 앱 안의 브라�
 $("#ix").addEventListener("click",()=>$("#iov").classList.remove("on"));
 $("#iov").addEventListener("click",e=>{if(e.target.id==="iov")$("#iov").classList.remove("on")});dday();render();view();setTimeout(()=>{const m=location.hash.match(/^#(d[1-4])$/);if(m)jump(m[1]);else window.scrollTo(0,0)},0);
 (async()=>{$("#share").hidden=false;
-let db=null;try{db=await fbDb()}catch(e){console.error(e)}
+let db=null,r2run=false;try{db=await fbDb()}catch(e){console.error(e)}
 if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요. firebase-config.js 설정을 확인해 주세요.",true);return}
 try{ref=db.doc("trip/plan")}catch(e){status("공유 저장소에 연결하지 못했어요.",true);return}
 const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침(Ctrl+F5)해 주세요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
 ref.onSnapshot({includeMetadataChanges:true},s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
-if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy&&canWrite&&fixFlights()){render();save();return}if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
+if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy&&canWrite&&fixFlights()){render();save();return}if(!s.metadata.fromCache&&!busy&&canWrite&&!r2run){r2run=true;applyR2(db).then(()=>seedShop(db)).catch(e=>console.warn("r2",e))}if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
 else if(!s.metadata.fromCache){status("실시간 공유 중");if(!seeded){seeded=true;ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")}).catch(()=>{})}}render();if(!s.metadata.fromCache)setTimeout(autoGeo,800)},
 e=>{clearTimeout(tm);status("공유 저장소 연결이 끊겼어요. 새로고침해 주세요.",true)});
 let uid=null;
