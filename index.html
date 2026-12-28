@@ -433,7 +433,7 @@ a.lnk{font-size:14px;white-space:nowrap}
 <script src="firebase-config.js"></script>
 <script>
 {
-const DAYS=[{k:"d1",d:"1/26",w:"화",n:"마쓰야마 → 하네다 · 아사쿠사"},{k:"d2",d:"1/27",w:"수",n:"아메요코 · 긴자 쇼핑 · 아자부다이힐스"},{k:"d3",d:"1/28",w:"목",n:"오모테산도 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 갓파바시 · 귀국"}];
+const DAYS=[{k:"d1",d:"1/26",w:"화",n:"마쓰야마 → 하네다 · 아사쿠사 쇼핑"},{k:"d2",d:"1/27",w:"수",n:"아메요코 · 긴자 쇼핑 · 아자부다이힐스"},{k:"d3",d:"1/28",w:"목",n:"오모테산도 · 시부야"},{k:"d4",d:"1/29",w:"금",n:"츠키지 · 갓파바시 · 귀국"}];
 let n=0;const I=(day,time,title,dur,book,memo,spot,map)=>({id:"i"+(++n),day,time,title,dur:dur||"",book:book||"",memo:memo||"",spot:spot||"",map:map||""});
 // 2차 일정(맛집·쇼핑 위주). 저장된 일정에는 applyR2가 한 번만 반영해요.
 const R=(id,day,time,title,dur,book,memo,spot,map,lat,lng)=>({id:"r2-"+id,day,time,title,dur,book,memo,spot,map,...(lat?{lat,lng}:{})});
@@ -673,6 +673,33 @@ const SEED=[
 async function seedShop(db){const m=db.doc("trip/shopinfo-seed"),d=db.doc("trip/shopinfo");if((await m.get({source:"server"})).exists)return;
 const g=await d.get({source:"server"}),cur=g.exists&&Array.isArray((g.data()||{}).list)?g.data().list:[];
 await d.set({list:[...cur.filter(x=>!String(x.id).startsWith("r2s-")),...SEED],updated:Date.now()});await m.set({done:true})}
+// 3차 반영: 1일차 아사쿠사 쇼핑, 2일차 긴자 로프트. 저장된 일정에 한 번만 넣어요.
+// 기존 항목은 시간·소요·메모가 원래 값 그대로일 때만 바꿔서, 직접 고친 내용은 남아요.
+const R3N=[
+{id:"r3-sanrio",day:"d1",time:"17:10",title:"산리오 아사쿠사점",dur:"30분",book:"",memo:"18시에 닫아요. 체크인하고 바로 가기 · 늦으면 1/29 나카미세 쇼핑 때 들르기",spot:"산리오 아사쿠사점",map:"Sanrio Gift Gate Asakusa",lat:35.711517,lng:139.794924},
+{id:"r3-terao",day:"d1",time:"17:45",title:"토이즈 테라오 (TOYS TERAO) ★★★★★",dur:"25분",book:"",memo:"나카미세점 9~19시 · 몬치치 전문 2호점은 평일 12~16시라 1/29에 들르기",spot:"아사쿠사 토이즈 테라오",map:"Toys Terao Nakamise Asakusa",lat:35.7126,lng:139.7963},
+{id:"r3-gap",day:"d1",time:"18:15",title:"GAP 아사쿠사 ROX점",dur:"40분",book:"",memo:"아사쿠사 ROX 3G 3층 · 10:30~21시",spot:"아사쿠사 ROX GAP",map:"Asakusa ROX 3G",lat:35.712842,lng:139.793004},
+{id:"r3-chiikawa",day:"d1",time:"20:25",title:"치이카와랜드 (스카이트리 소라마치)",dur:"35분",book:"",memo:"소라마치 이스트야드 3층 · 21시까지 · 아사쿠사역에서 도부선 한 정거장 · 붐비면 입장 제한이 있을 수 있어요",spot:"치이카와랜드 스카이트리",map:"Chiikawa Land Tokyo Skytree Town Solamachi",lat:35.710236,lng:139.811065},
+{id:"r3-loft",day:"d2",time:"13:20",title:"긴자 로프트",dur:"40분",book:"",memo:"긴자 2초메 벨비아관 · 평일 11~21시 · 문구, 화장품, 잡화",spot:"긴자 로프트",map:"Ginza Loft",lat:35.674097,lng:139.766231}];
+// [id, 원래 값, 새 값]
+const R3C=[
+["i4",{time:"16:45",dur:"45분"},{dur:"20분"}],
+["r2-monja",{time:"19:00",dur:"1시간 30분"},{dur:"1시간 10분"}],
+["i7",{time:"20:30",dur:"40분",memo:"강 건너 스카이트리 야경"},{time:"21:00",dur:"30분",memo:"스카이트리에서 스미다 리버워크를 건너 돌아오기 · 다리는 22시까지"}],
+["i5",{time:"17:30",dur:"1시간 30분"},{time:"21:30",dur:"40분"}],
+["r2-itoya",{time:"12:30",dur:"1시간"},{dur:"45분"}],
+["r2-standard",{time:"13:30",dur:"40분"},{time:"14:05",dur:"30분"}],
+["r2-bairin",{time:"14:20",dur:"50분"},{time:"14:45"}],
+["r2-cdg",{time:"15:20",dur:"40분"},{time:"15:40",dur:"30분"}],
+["r2-g6",{time:"16:00",dur:"1시간"},{time:"16:15",dur:"50분"}]];
+const r3Items=a=>[...a.filter(x=>!String(x.id).startsWith("r3-")).map(x=>{const c=R3C.find(c=>c[0]===x.id&&Object.keys(c[1]).every(k=>x[k]===c[1][k]));return c?{...x,...c[2]}:x}),...R3N.map(x=>({...x}))];
+const R3S=[["r3-sanrio","아사쿠사 1초메 오렌지 거리","1/26 17:10 · 10:30~18시"],["r3-terao","아사쿠사 나카미세 거리","★★★★★ · 1/26 17:45 · 나카미세점 9~19시 · 2호점(몬치치 전문) 평일 12~16시"],["r3-gap","아사쿠사 ROX 3G 3층","1/26 18:15 · 10:30~21시"],["r3-chiikawa","스카이트리 소라마치 3층","1/26 20:25 · 10~21시"],["r3-loft","긴자 2초메 벨비아관","1/27 13:20 · 평일 11~21시"]].map((r,i)=>{const x=R3N.find(n=>n.id===r[0]);return {id:r[0]+"-s",ts:1798339996900-i*100,cat:"place",title:x.title.replace(" ★★★★★",""),price:"",where:r[1],memo:r[2],url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.map)}});
+const R3T={"r2s-5":["1/27 13:30","1/27 14:05"],"r2s-6":["1/27 15:20","1/27 15:40"],"r2s-7":["1/27 16:00","1/27 16:15"]};
+const r3Shop=a=>[...a.filter(x=>!String(x.id).startsWith("r3-")).map(x=>{const t=R3T[x.id];return t&&String(x.memo).startsWith(t[0])?{...x,memo:x.memo.replace(t[0],t[1])}:x}),...R3S];
+async function applyR3(db){const m=db.doc("trip/plan-before-r3"),p=db.doc("trip/plan"),s=db.doc("trip/shopinfo");
+await p.firestore.runTransaction(async t=>{const M=await t.get(m),P0=await t.get(p),S0=await t.get(s);if(M.exists||!P0.exists)return;
+const d=P0.data(),l=S0.exists&&Array.isArray(S0.data().list)?S0.data().list:[];if(!Array.isArray(d.items))return;
+t.set(m,{items:d.items,shopinfo:l});t.set(p,{...d,items:r3Items(d.items),updated:new Date().toLocaleString("ko-KR")});t.set(s,{list:r3Shop(l),updated:Date.now()})})}
 function change(fn){prev=JSON.parse(JSON.stringify(S));fn();$("#undo").hidden=false;render();save();setTimeout(autoGeo,800)}
 function openDlg(id,day,pre){editId=id;{const y=id?S.items.find(z=>z.id===id):pre;POS=y&&okLL(y.lat,y.lng)?{lat:y.lat,lng:y.lng}:null;AUTO=!!(POS&&y.auto);UNLOC=!POS&&!!y&&y.geo==="off";showLoc();$("#f-gurl").value=y&&y.gurl||"";gmsg()}const x=id?S.items.find(z=>z.id===id):Object.assign({day,time:"",title:"",dur:"",book:"",memo:"",spot:"",map:""},pre||{});if(!x)return;
 $("#dlgt").textContent=id?"일정 수정":"일정 추가";$("#f-day").innerHTML=DAYS.map(d=>`<option value="${d.k}">${d.d}(${d.w}) ${esc(d.n)}</option>`).join("");
@@ -796,7 +823,7 @@ if(!db){status("Firebase에 연결하지 못해 기본 일정을 보여드려요
 try{ref=db.doc("trip/plan")}catch(e){status("공유 저장소에 연결하지 못했어요.",true);return}
 const tm=setTimeout(()=>status("공유 일정을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침(Ctrl+F5)해 주세요. 보이는 내용이 최신이 아닐 수 있어요.",true),10000);
 ref.onSnapshot({includeMetadataChanges:true},s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.metadata.hasPendingWrites)return;
-if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy&&canWrite&&fixFlights()){render();save();return}if(!s.metadata.fromCache&&!busy&&canWrite&&!r2run){r2run=true;applyR2(db).then(()=>seedShop(db)).catch(e=>console.warn("r2",e))}if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
+if(s.exists){const d=s.data()||{};S={items:Array.isArray(d.items)?JSON.parse(JSON.stringify(d.items)):[],packing:Array.isArray(d.packing)?JSON.parse(JSON.stringify(d.packing)):[]};if(!s.metadata.fromCache&&!busy&&canWrite&&fixFlights()){render();save();return}if(!s.metadata.fromCache&&!busy&&canWrite&&!r2run){r2run=true;applyR2(db).then(()=>seedShop(db)).then(()=>applyR3(db)).catch(e=>console.warn("r2",e))}if(!s.metadata.fromCache&&!busy)status(d.updated?"실시간 공유 중 · 마지막 수정 "+d.updated:"실시간 공유 중")}
 else if(!s.metadata.fromCache){status("실시간 공유 중");if(!seeded){seeded=true;ref.set({items:S.items,packing:S.packing,updated:new Date().toLocaleString("ko-KR")}).catch(()=>{})}}render();if(!s.metadata.fromCache)setTimeout(autoGeo,800)},
 e=>{clearTimeout(tm);status("공유 저장소 연결이 끊겼어요. 새로고침해 주세요.",true)});
 let uid=null;
